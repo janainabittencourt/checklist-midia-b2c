@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist de Peças — Mídia Paga | delivery much</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --orange: #F85400;
+  --orange2: #FF9000;
+  --red: #C81414;
+  --yellow: #FFB900;
+  --black: #000000;
+  --gray-dark: #4B4B4B;
+  --gray-mid: #888888;
+  --gray-light: #f0efed;
+  --gray-border: #e0deda;
+  --white: #ffffff;
+  --surface: #faf9f7;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--surface);
+  color: var(--black);
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.site-header {
+  background: var(--orange);
+  padding: 20px 24px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(248,84,0,0.3);
+}
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.logo-symbol { width: 36px; height: 36px; flex-shrink: 0; }
+.logo-text { font-family: 'Roboto', sans-serif; font-weight: 300; font-size: 18px; color: var(--white); letter-spacing: 0.01em; line-height: 1.1; }
+.logo-text strong { font-weight: 700; }
+.header-title { font-family: 'Anton', sans-serif; font-size: 13px; letter-spacing: 0.12em; color: rgba(255,255,255,0.85); text-transform: uppercase; text-align: right; }
+.progress-bar-outer { height: 4px; background: rgba(0,0,0,0.08); position: sticky; top: 76px; z-index: 99; }
+.progress-bar-inner { height: 4px; background: var(--yellow); transition: width 0.4s ease; width: 0%; }
+.page { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 2.5rem; }
+@media (max-width: 540px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat { background: var(--white); border: 1px solid var(--gray-border); border-radius: 10px; padding: 14px 16px; }
+.stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-mid); }
+.stat-val { font-size: 28px; font-weight: 900; margin-top: 2px; letter-spacing: -0.03em; color: var(--orange); }
+.stat-val.done { color: #1a7a2e; }
+.stat-val.pend { color: var(--red); }
+.stat-val.pct  { color: var(--gray-dark); }
+.month-block { margin-bottom: 2.5rem; }
+.month-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--black); }
+.month-tag { font-family: 'Anton', sans-serif; font-size: 22px; letter-spacing: 0.04em; color: var(--black); text-transform: uppercase; }
+.month-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--orange); color: var(--white); letter-spacing: 0.04em; }
+.month-progress-text { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--gray-mid); }
+.camp-card { background: var(--white); border: 1px solid var(--gray-border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: box-shadow 0.15s; }
+.camp-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+.camp-header { padding: 11px 16px; background: var(--gray-light); border-bottom: 1px solid var(--gray-border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.camp-name { font-size: 13px; font-weight: 700; color: var(--black); flex: 1; min-width: 120px; }
+.canal-badge { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.badge-meta   { background: #e8f1fb; color: #1a56a8; }
+.badge-google { background: #e6f4ea; color: #1e6c36; }
+.badge-tiktok { background: #fce8ef; color: #8c1a3a; }
+.camp-prog { font-size: 11px; font-weight: 500; color: var(--gray-mid); white-space: nowrap; }
+.items-list { padding: 0; }
+
+/* group divider inside a card */
+.group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gray-mid);
+  padding: 10px 0 4px;
+  border-bottom: 1px solid var(--gray-border);
+  margin-bottom: 2px;
+}
+.group-label:first-child { padding-top: 6px; }
+
+.item-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0efed; cursor: pointer; user-select: none; transition: opacity 0.12s; }
+.item-row:last-child { border-bottom: none; }
+.item-row:hover { opacity: 0.72; }
+.cb { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--gray-border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: var(--white); }
+.cb.checked { background: var(--orange); border-color: var(--orange); }
+.cb.checked::after { content: ''; display: block; width: 5px; height: 8px; border: 2px solid white; border-top: none; border-left: none; transform: rotate(45deg) translate(-1px,-1px); }
+.item-text { font-size: 13px; color: var(--gray-dark); line-height: 1.5; flex: 1; }
+.item-text.done { text-decoration: line-through; color: var(--gray-mid); }
+.item-status { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; flex-shrink: 0; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.status-pend { background: #fde8e8; color: var(--red); }
+.status-ok   { background: #e6f4ea; color: #1e6c36; }
+.camp-body { padding: 0 16px 12px; }
+
+.solicitacao-block {
+  background: var(--gray-light);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0 4px;
+}
+.sol-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.sol-sublabel {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray-dark);
+  margin: 8px 0 4px;
+}
+.sol-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sol-list li {
+  font-size: 12px;
+  color: var(--gray-mid);
+  padding: 2px 0 2px 14px;
+  position: relative;
+  line-height: 1.5;
+}
+.sol-list li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: var(--orange);
+  font-weight: 700;
+}
+.page-intro { margin-bottom: 1.5rem; }
+.intro-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--black); color: var(--white); padding: 4px 10px; border-radius: 4px; margin-bottom: 8px; }
+.intro-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.6; }
+
+.item-suffix { font-size: 11px; color: var(--gray-mid); font-weight: 400; }
+.camp-footer { padding: 12px 0 4px; border-top: 1px solid var(--gray-border); margin-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+.obs-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-mid); display: block; margin-bottom: 5px; }
+.obs-input { width: 100%; font-family: 'Roboto', sans-serif; font-size: 12px; color: var(--gray-dark); background: var(--gray-light); border: 1px solid var(--gray-border); border-radius: 6px; padding: 8px 10px; resize: vertical; outline: none; line-height: 1.5; }
+.obs-input:focus { border-color: var(--orange); }
+.conc-btn { align-self: flex-end; font-family: 'Roboto', sans-serif; font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 6px; border: 2px solid var(--gray-border); background: var(--white); color: var(--gray-dark); cursor: pointer; transition: all 0.15s; letter-spacing: 0.02em; }
+.conc-btn:hover { border-color: var(--orange); color: var(--orange); }
+.conc-btn.concluded { background: var(--orange); border-color: var(--orange); color: var(--white); }
+.camp-card.is-concluded { border-color: #a8d5b0; }
+.camp-card.is-concluded .camp-header { background: #eaf6ec; border-bottom-color: #a8d5b0; }
+.camp-card.is-concluded .camp-name { color: #1a6b2e; }
+.camp-card.is-concluded .camp-prog { color: #3b8c50; }
+.camp-card.is-concluded .item-text { color: var(--gray-mid); text-decoration: line-through; }
+.camp-card.is-concluded .cb { border-color: #a8d5b0; background: #eaf6ec; }
+.camp-card.is-concluded .solicitacao-block { background: #f0faf2; }
+.concluded-banner { display: none; align-items: center; gap: 8px; background: #eaf6ec; border-top: 1px solid #a8d5b0; padding: 8px 16px; font-size: 12px; font-weight: 700; color: #1a6b2e; letter-spacing: 0.03em; }
+.camp-card.is-concluded .concluded-banner { display: flex; }
+.site-footer span { color: var(--orange); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+
+  <div class="header-title">Checklist de Peças<br>Mídia Paga 2026</div>
+</header>
+
+<div class="progress-bar-outer">
+  <div class="progress-bar-inner" id="prog-bar"></div>
+</div>
+
+<div class="page">
+  <div class="page-intro">
+    <div class="intro-tag">B2C — Campanhas de Performance</div>
+    <p class="intro-desc">Pedidos de produção de peças para as campanhas de mídia paga de Abril e Maio/2026. Marque cada arte conforme for entregue.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Artes solicitadas</div><div class="stat-val" id="s-total">—</div></div>
+    <div class="stat"><div class="stat-label">Entregues</div><div class="stat-val done" id="s-done">0</div></div>
+    <div class="stat"><div class="stat-label">Pendentes</div><div class="stat-val pend" id="s-pend">—</div></div>
+    <div class="stat"><div class="stat-label">Progresso</div><div class="stat-val pct" id="s-pct">0%</div></div>
+  </div>
+  <div id="lists"></div>
+</div>
+
+<footer class="site-footer">
+  Mídia Paga · <span>delivery much</span> · Solicitações Abril & Maio 2026
+</footer>
+
+<script>
+// Each campaign has two groups: "texto" (not counted in art stats) and "arte" (counted)
+// Within each group, items are ordered: roteiro → textos principais → títulos → descrições (texto group)
+// and arte types for the arte group.
+const DATA = {
+  "Abril/2026": [
+    {
+      canal: "Meta Ads",
+      badgeClass: "badge-meta",
+      campanha: "Reativação de Usuários",
+      solicitacao: {
+        artes: ["4 vídeos | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"],
+        textos: ["Roteiro", "2 textos principais", "3 títulos", "1 descrição"]
+      },
+      arte: [
+        "4 vídeos ≤20s (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Meta Ads",
+      badgeClass: "badge-meta",
+      campanha: "Combos Coca-Cola",
+      solicitacao: {
+        artes: ["4 vídeos | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"],
+        textos: ["Roteiro", "2 textos principais", "3 títulos", "1 descrição"]
+      },
+      arte: [
+        "4 vídeos ≤20s (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Google Ads",
+      badgeClass: "badge-google",
+      campanha: "Aquisição de Usuários — iOS e Android",
+      solicitacao: {
+        artes: [
+          "5 imagens | Formatos: paisagem 1200×628px, quadrado 1200×1200px e retrato 1200×1500px",
+          "5 vídeos | Formatos: quadrado, vertical e paisagem"
+        ],
+        recursosTextuais: ["5 títulos (máx. 30 caracteres cada)", "5 descrições (máx. 90 caracteres cada)"]
+      },
+      textoChecklist: ["5 títulos (máx. 30 caracteres cada)", "5 descrições (máx. 90 caracteres cada)"],
+      arte: [
+        "5 imagens (desdobrar para paisagem 1200×628px, quadrado 1200×1200px e retrato 1200×1500px)",
+        "5 vídeos ≤20s (desdobrar para quadrado, vertical e paisagem)"
+      ]
+    }
+  ],
+  "Maio/2026": [
+    {
+      canal: "Meta Ads",
+      badgeClass: "badge-meta",
+      campanha: "Aquisição de Usuários — Copa do Mundo",
+      solicitacao: {
+        artes: ["3 vídeos temáticos Copa | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"],
+        textos: ["Roteiro", "Textos principais (conjunto único para todas as campanhas)", "Títulos", "Descrições"]
+      },
+      arte: [
+        "3 vídeos ≤20s temáticos Copa (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Meta Ads + TikTok Ads",
+      badgeClass: "badge-meta",
+      campanha: "Reativação de Usuários — Copa do Mundo",
+      solicitacao: {
+        artes: ["3 vídeos temáticos Copa | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"],
+        textos: ["Roteiro", "Textos principais", "Títulos", "Descrições"]
+      },
+      arte: [
+        "3 vídeos ≤20s temáticos Copa (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Meta Ads",
+      badgeClass: "badge-meta",
+      campanha: "Much+ — Incentivo ao consumo (Copa)",
+      solicitacao: {
+        artes: [
+          "2 vídeos temáticos Copa | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)",
+          "2 vídeos cotidianos | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"
+        ],
+        textos: ["Roteiro", "2 textos principais", "2 títulos", "1 descrição"]
+      },
+      arte: [
+        "2 vídeos ≤20s temáticos Copa (desdobrar para Story 1080×1920 e Feed 1080×1080)",
+        "2 vídeos ≤20s cotidianos (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Meta Ads",
+      badgeClass: "badge-meta",
+      campanha: "Hummmmburger Fest",
+      solicitacao: {
+        artes: ["2 vídeos | Formatos: 1080×1920 (Story) e 1080×1080 (Feed)"],
+        textos: ["Roteiro", "Textos principais", "Títulos", "Descrições"]
+      },
+      arte: [
+        "2 vídeos ≤20s (desdobrar para Story 1080×1920 e Feed 1080×1080)"
+      ]
+    },
+    {
+      canal: "Google Ads",
+      badgeClass: "badge-google",
+      campanha: "Aquisição de Usuários — Copa do Mundo",
+      solicitacao: {
+        artes: [
+          "5 imagens | Formatos: paisagem 1200×628px, quadrado 1200×1200px e retrato 1200×1500px",
+          "5 vídeos | Formatos: quadrado, vertical e paisagem"
+        ],
+        recursosTextuais: ["5 títulos (máx. 30 caracteres cada)", "5 descrições (máx. 90 caracteres cada)"]
+      },
+      textoChecklist: ["5 títulos (máx. 30 caracteres cada)", "5 descrições (máx. 90 caracteres cada)"],
+      arte: [
+        "5 imagens (desdobrar para paisagem 1200×628px, quadrado 1200×1200px e retrato 1200×1500px)",
+        "5 vídeos ≤20s (desdobrar para quadrado, vertical e paisagem)"
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = 'dm_checklist_v3';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) {}
+
+let arteKeys = [];
+
+function buildKey(mes, ci, ii) {
+  return [mes.replace(/[^a-z0-9]/gi,''), ci, ii].join('_');
+}
+function getState(key) { return saved[key] === true; }
+function setState(key, val) {
+  saved[key] = val;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+}
+
+function updateStats() {
+  const total = arteKeys.length;
+  const done = arteKeys.filter(k => getState(k)).length;
+  const pend = total - done;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('s-total').textContent = total;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-pend').textContent = pend;
+  document.getElementById('s-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+
+  Object.entries(DATA).forEach(([mes, camps]) => {
+    const mesSlug = mes.replace(/[^a-z0-9]/gi,'');
+    camps.forEach((grupo, ci) => {
+      const total = expandedCount(grupo.arte);
+      const arteDone = arteKeys.filter(k => k.startsWith([mes.replace(/[^a-z0-9]/gi,''), ci].join('_')) && getState(k)).length;
+      const el = document.getElementById('cp_' + mesSlug + ci);
+      if (el) el.textContent = arteDone + '/' + total + ' artes';
+    });
+    const mEl = document.getElementById('mprog_' + mesSlug);
+    if (mEl) {
+      const mAll  = camps.reduce((a,g) => a + expandedCount(g.arte), 0);
+      const mDone = arteKeys.filter(k => k.startsWith(mesSlug) && getState(k)).length;
+      mEl.textContent = mDone + ' de ' + mAll + ' artes entregues';
+    }
+  });
+}
+
+function toggle(key, row) {
+  const newVal = !getState(key);
+  setState(key, newVal);
+  row.querySelector('.cb').classList.toggle('checked', newVal);
+  row.querySelector('.item-text').classList.toggle('done', newVal);
+  const tag = row.querySelector('.item-status');
+  if (tag) { tag.textContent = newVal ? 'entregue' : 'pendente'; tag.className = 'item-status ' + (newVal ? 'status-ok' : 'status-pend'); }
+  updateStats();
+}
+
+function expandedCount(arteList) {
+  return arteList.reduce((sum, item) => {
+    const m = item.match(/^(\d+)\s+(vídeos?|imagens?)/i);
+    return sum + (m ? parseInt(m[1]) : 1);
+  }, 0);
+}
+
+function render() {
+  const container = document.getElementById('lists');
+
+  Object.entries(DATA).forEach(([mes, camps]) => {
+    const mesSlug = mes.replace(/[^a-z0-9]/gi,'');
+    const totalArtesMes = camps.reduce((a,g) => a + expandedCount(g.arte), 0);
+
+    const block = document.createElement('div');
+    block.className = 'month-block';
+    block.innerHTML = `
+      <div class="month-header">
+        <span class="month-tag">${mes}</span>
+        <span class="month-pill">${totalArtesMes} artes</span>
+        <span class="month-progress-text" id="mprog_${mesSlug}">0 de ${totalArtesMes} artes entregues</span>
+      </div>
+    `;
+
+    camps.forEach((grupo, ci) => {
+      const card = document.createElement('div');
+      card.className = 'camp-card';
+
+      // header
+      const hdr = document.createElement('div');
+      hdr.className = 'camp-header';
+      hdr.innerHTML = `
+        <span class="camp-name">${grupo.campanha}</span>
+        <span class="canal-badge ${grupo.badgeClass}">${grupo.canal}</span>
+        <span class="camp-prog" id="cp_${mesSlug}${ci}">0/${expandedCount(grupo.arte)} artes</span>
+      `;
+      card.appendChild(hdr);
+
+      const body = document.createElement('div');
+      body.className = 'camp-body';
+
+      // — solicitação description block —
+      const sol = grupo.solicitacao;
+      const descEl = document.createElement('div');
+      descEl.className = 'solicitacao-block';
+      const arteLines = sol.artes.map(a => `<li>${a}</li>`).join('');
+      let innerHTML = `<div class="sol-label">Solicitação</div><ul class="sol-list">${arteLines}</ul>`;
+      if (sol.recursosTextuais && sol.recursosTextuais.length) {
+        const rtLines = sol.recursosTextuais.map(t => `<li>${t}</li>`).join('');
+        innerHTML += `<div class="sol-sublabel">Recursos textuais do anúncio:</div><ul class="sol-list">${rtLines}</ul>`;
+      }
+      if (sol.textos && sol.textos.length) {
+        const textLines = sol.textos.map(t => `<li>${t}</li>`).join('');
+        innerHTML += `<div class="sol-sublabel">Cada peça deve conter:</div><ul class="sol-list">${textLines}</ul>`;
+      }
+      descEl.innerHTML = innerHTML;
+      body.appendChild(descEl);
+
+      // — recursos textuais checklist (Google) — before artes —
+      if (grupo.textoChecklist && grupo.textoChecklist.length) {
+        const txtLabel = document.createElement('div');
+        txtLabel.className = 'group-label';
+        txtLabel.textContent = 'Recursos textuais do anúncio';
+        body.appendChild(txtLabel);
+        grupo.textoChecklist.forEach((item, ti) => {
+          const key = buildKey(mes, ci, 9000 + ti);
+          arteKeys.push(key);
+          const checked = getState(key);
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          row.innerHTML = `
+            <div class="cb${checked ? ' checked' : ''}"></div>
+            <div class="item-text${checked ? ' done' : ''}">${item}</div>
+            <span class="item-status ${checked ? 'status-ok' : 'status-pend'}">${checked ? 'entregue' : 'pendente'}</span>
+          `;
+          row.addEventListener('click', () => toggle(key, row));
+          body.appendChild(row);
+        });
+      }
+
+      // — artes checklist — expanded per unit —
+      const arteLabel = document.createElement('div');
+      arteLabel.className = 'group-label';
+      arteLabel.textContent = 'Checklist de entrega';
+      body.appendChild(arteLabel);
+
+      // parse "N vídeos..." or "N imagens..." into N individual rows
+      grupo.arte.forEach((item, arteIdx) => {
+        const matchVid = item.match(/^(\d+)\s+vídeos?/i);
+        const matchImg = item.match(/^(\d+)\s+imagens?/i);
+        const count = matchVid ? parseInt(matchVid[1]) : matchImg ? parseInt(matchImg[1]) : 1;
+        const tipo = matchVid ? 'Vídeo' : matchImg ? 'Imagem' : null;
+        // suffix: everything after "N vídeos" / "N imagens"
+        const suffix = item.replace(/^\d+\s+(vídeos?|imagens?)/i, '').trim();
+
+        for (let n = 1; n <= count; n++) {
+          const key = buildKey(mes, ci, arteIdx * 100 + n);
+          arteKeys.push(key);
+          const checked = getState(key);
+          const label = tipo ? `${tipo} ${n}${suffix ? ' <span class="item-suffix">' + suffix + '</span>' : ''}` : item;
+          const row = document.createElement('div');
+          row.className = 'item-row';
+          row.innerHTML = `
+            <div class="cb${checked ? ' checked' : ''}"></div>
+            <div class="item-text${checked ? ' done' : ''}">${label}</div>
+            <span class="item-status ${checked ? 'status-ok' : 'status-pend'}">${checked ? 'entregue' : 'pendente'}</span>
+          `;
+          row.addEventListener('click', () => toggle(key, row));
+          body.appendChild(row);
+        }
+      });
+
+      // — observação + concluir —
+      const footerEl = document.createElement('div');
+      footerEl.className = 'camp-footer';
+      const obsKey = 'obs_' + buildKey(mes, ci, 0);
+      const concKey = 'conc_' + buildKey(mes, ci, 0);
+      const obsVal = saved[obsKey] || '';
+      const concVal = saved[concKey] === true;
+      footerEl.innerHTML = `
+        <div class="obs-wrap">
+          <label class="obs-label">Observações</label>
+          <textarea class="obs-input" placeholder="Adicione uma observação sobre este pedido..." rows="2">${obsVal}</textarea>
+        </div>
+        <button class="conc-btn${concVal ? ' concluded' : ''}" data-conc-key="${concKey}">
+          ${concVal ? '✓ Pedido concluído' : 'Concluir pedido'}
+        </button>
+      `;
+      // save obs on input
+      const textarea = footerEl.querySelector('.obs-input');
+      textarea.addEventListener('input', () => {
+        saved[obsKey] = textarea.value;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+      });
+      // concluir button
+      const concBtn = footerEl.querySelector('.conc-btn');
+      concBtn.addEventListener('click', () => {
+        const isConc = saved[concKey] === true;
+        saved[concKey] = !isConc;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+        concBtn.classList.toggle('concluded', !isConc);
+        concBtn.textContent = !isConc ? '✓ Pedido concluído' : 'Concluir pedido';
+        card.classList.toggle('is-concluded', !isConc);
+      });
+      if (concVal) card.classList.add('is-concluded');
+
+      const banner = document.createElement('div');
+      banner.className = 'concluded-banner';
+      banner.innerHTML = `<span>✓</span> Pedido concluído`;
+      card.appendChild(banner);
+
+      body.appendChild(footerEl);
+
+      card.appendChild(body);
+      block.appendChild(card);
+    });
+
+    container.appendChild(block);
+  });
+
+  updateStats();
+}
+
+render();
+</script>
+</body>
+</html>
